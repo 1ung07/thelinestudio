@@ -65,14 +65,15 @@ const AppShell = () => {
   const routeStageRef = useRef(null);
   const enteringFrameRef = useRef(null);
   const leavingFrameRef = useRef(null);
+  const coverTlRef = useRef(null);
   const transitionTlRef = useRef(null);
   const transitionTargetRef = useRef("");
   const capturedScrollYRef = useRef(0);
   const hasMountedRef = useRef(false);
   const [leavingMarkup, setLeavingMarkup] = useState("");
   const [isPageTransitioning, setIsPageTransitioning] = useState(false);
-  const [routeInstanceKey, setRouteInstanceKey] = useState(0);
   const currentPath = getPath(location);
+  const isTargetRouteActive = Boolean(transitionTargetRef.current) && currentPath === transitionTargetRef.current;
   const currentRoute = useRoutes(
     [
       { path: "/", element: <Home /> },
@@ -123,11 +124,11 @@ const AppShell = () => {
       return undefined;
     }
 
-    if (!isPageTransitioning || !transitionTargetRef.current || currentPath !== transitionTargetRef.current) {
+    if (!isPageTransitioning || !transitionTargetRef.current) {
       return undefined;
     }
 
-    if (!enteringFrame || !leavingFrame) {
+    if (!leavingFrame) {
       transitionTargetRef.current = "";
       setIsPageTransitioning(false);
       setLeavingMarkup("");
@@ -136,24 +137,70 @@ const AppShell = () => {
     }
 
     const viewportHeight = window.innerHeight;
-    const stageHeight = Math.max(enteringFrame.offsetHeight, leavingFrame.scrollHeight, viewportHeight);
-
-    stage.style.height = `${stageHeight}px`;
-
+    coverTlRef.current?.kill();
     transitionTlRef.current?.kill();
     gsap.killTweensOf([overlay, enteringFrame, leavingFrame]);
 
-    gsap.set(overlay, { autoAlpha: 0 });
     gsap.set(leavingFrame, {
       force3D: true,
       left: 0,
       position: "fixed",
       top: -capturedScrollYRef.current,
       transformOrigin: "center top",
+      visibility: "visible",
       width: "100%",
       willChange: "transform",
       zIndex: 100,
     });
+    if (!isTargetRouteActive) {
+      const currentFrame = enteringFrameRef.current;
+      const stageHeight = Math.max(currentFrame?.offsetHeight ?? 0, leavingFrame.scrollHeight, viewportHeight);
+
+      stage.style.height = `${stageHeight}px`;
+      gsap.set(overlay, { autoAlpha: 0 });
+      gsap.set(leavingFrame, {
+        rotation: 0,
+        y: 0,
+      });
+
+      const coverTl = gsap.timeline({
+        defaults: { overwrite: true },
+        onComplete: () => {
+          coverTlRef.current = null;
+          window.scrollTo(0, 0);
+          navigate(transitionTargetRef.current);
+        },
+      });
+
+      coverTl.to(
+        overlay,
+        {
+          autoAlpha: 1,
+          duration: 0.14,
+          ease: "none",
+        },
+        0,
+      );
+
+      coverTlRef.current = coverTl;
+
+      return () => {
+        coverTl.kill();
+      };
+    }
+
+    if (!enteringFrame) {
+      transitionTargetRef.current = "";
+      setIsPageTransitioning(false);
+      setLeavingMarkup("");
+      setLenisState(false);
+      return undefined;
+    }
+
+    const stageHeight = Math.max(enteringFrame.offsetHeight, leavingFrame.scrollHeight, viewportHeight);
+
+    stage.style.height = `${stageHeight}px`;
+    gsap.set(overlay, { autoAlpha: 1 });
     gsap.set(enteringFrame, {
       force3D: true,
       left: 0,
@@ -169,8 +216,6 @@ const AppShell = () => {
       rotation: -4,
     });
 
-    window.scrollTo(0, 0);
-
     const tl = gsap.timeline({
       defaults: { overwrite: true },
       onComplete: () => {
@@ -178,7 +223,6 @@ const AppShell = () => {
         transitionTargetRef.current = "";
         setIsPageTransitioning(false);
         setLeavingMarkup("");
-        setRouteInstanceKey((value) => value + 1);
         setLenisState(false);
         gsap.set([enteringFrame, leavingFrame], {
           clearProps:
@@ -191,16 +235,6 @@ const AppShell = () => {
         });
       },
     });
-
-    tl.to(
-      overlay,
-      {
-        autoAlpha: 1,
-        duration: 0.28,
-        ease: "none",
-      },
-      0,
-    );
 
     tl.to(
       enteringFrame,
@@ -222,7 +256,7 @@ const AppShell = () => {
         rotation: 4,
         y: -(viewportHeight * 0.25),
       },
-      0.8,
+      0.02,
     );
 
     tl.to(
@@ -232,7 +266,7 @@ const AppShell = () => {
         duration: 0.6,
         ease: "none",
       },
-      0.98,
+      0.18,
     );
 
     transitionTlRef.current = tl;
@@ -240,7 +274,7 @@ const AppShell = () => {
     return () => {
       tl.kill();
     };
-  }, [currentPath, isPageTransitioning]);
+  }, [currentPath, isPageTransitioning, isTargetRouteActive, navigate]);
 
   useEffect(() => {
     const startPageTransition = (nextPath) => {
@@ -257,14 +291,13 @@ const AppShell = () => {
       currentFrame.querySelectorAll("video, audio").forEach((media) => {
         media.pause();
       });
+      transitionTargetRef.current = nextPath;
       flushSync(() => {
         setLeavingMarkup(createLeavingMarkup(currentFrame));
         setIsPageTransitioning(true);
       });
       currentFrame.style.visibility = "hidden";
-      transitionTargetRef.current = nextPath;
       setLenisState(true);
-      navigate(nextPath);
     };
 
     const handleDocumentClick = (event) => {
@@ -338,9 +371,11 @@ const AppShell = () => {
           />
         ) : null}
         <RouteLayer
-          key={`${currentPath}-${routeInstanceKey}`}
+          key={currentPath}
           frameRef={enteringFrameRef}
-          className={`route-frame ${isPageTransitioning ? "route-frame--entering" : "route-frame--current"}`}
+          className={`route-frame ${
+            isPageTransitioning && isTargetRouteActive ? "route-frame--entering" : "route-frame--current"
+          }`}
         >
           {currentRoute}
         </RouteLayer>
