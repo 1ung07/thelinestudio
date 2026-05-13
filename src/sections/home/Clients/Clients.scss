@@ -1,0 +1,55 @@
+.home-clients {
+  background-color: #f8f8f8;
+  padding-top: 2.4rem;
+}
+
+.home-clients__list {
+  column-gap: 0.2em;
+  display: flex;
+  flex-wrap: wrap;
+  padding-bottom: 1.2rem;
+  padding-top: 1.8rem;
+  row-gap: 0;
+}
+
+.home-client {
+  align-items: center;
+  display: flex;
+}
+
+.home-client i,
+.home-client__wrapper {
+  opacity: 1;
+}
+
+.home-client__wrapper {
+  align-items: center;
+  display: inline-flex;
+}
+
+.home-client__fig {
+  display: flex;
+  height: 2.6rem;
+}
+
+.home-client__fig img {
+  display: block;
+  height: 100%;
+  max-width: inherit;
+  width: auto;
+}
+
+@media (min-width: 1024px) {
+  .home-clients {
+    padding-top: 1.44676vw;
+  }
+
+  .home-clients__list {
+    padding-bottom: 1.04167vw;
+    padding-top: 0.92593vw;
+  }
+
+  .home-client__fig {
+    height: 2.5463vw;
+  }
+}

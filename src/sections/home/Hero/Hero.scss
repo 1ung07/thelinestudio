@@ -1,0 +1,81 @@
+.home-hero {
+  height: 200svh;
+  position: relative;
+  visibility: hidden;
+}
+
+.home-hero--visible {
+  visibility: visible;
+}
+
+.home-hero__scroller {
+  inset: 0 0 -100svh;
+  position: absolute;
+}
+
+.home-hero__sticky {
+  height: 100lvh;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+}
+
+.home-hero__fig {
+  inset: -0.1rem;
+  opacity: 0;
+  position: absolute;
+  transform: translate(-10%, 124%) rotate(15deg);
+}
+
+.home-hero__fig--visible {
+  opacity: 1;
+  transform: translate(0) rotate(0);
+}
+
+.home-hero__fig .base-image,
+.home-hero__fig .base-image__img,
+.home-hero__fig .base-video {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.home-hero__fig .base-image__img,
+.home-hero__fig .base-video {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.home-hero__layer {
+  height: 100svh;
+}
+
+.home-hero__layer.acetate {
+  background-color: red;
+}
+
+.home-hero__wrapper {
+  align-items: flex-end;
+  color: #e8e9ee;
+  display: flex;
+  height: 100svh;
+  padding: 0 0.8rem 0.8rem;
+  pointer-events: none;
+  position: relative;
+}
+
+.home-hero__wrapper svg {
+  height: auto;
+  position: relative;
+}
+
+.home-hero__logo {
+  display: block;
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .home-hero__wrapper {
+    padding: 0 1.27315vw 1.27315vw;
+  }
+}

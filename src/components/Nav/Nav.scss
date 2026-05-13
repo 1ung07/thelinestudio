@@ -1,0 +1,278 @@
+.nav {
+  color: currentColor;
+  z-index: 500;
+}
+
+.nav__wrapper {
+  display: flex;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  padding: 7rem 0.8rem;
+  position: relative;
+  row-gap: 0.2rem;
+  z-index: 1;
+}
+
+.nav__contact {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-bottom: 1.3rem;
+  position: relative;
+  row-gap: 1.4rem;
+  z-index: 1;
+}
+
+.nav__fig {
+  aspect-ratio: 390 / 456;
+  bottom: 1.2rem;
+  left: 0;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  position: absolute;
+  width: 100vw;
+
+  img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+}
+
+.nav-item {
+  display: flex;
+}
+
+.nav-item__slash {
+  display: none;
+}
+
+.nav-item__link {
+  color: currentColor;
+  position: relative;
+}
+
+.link {
+  color: currentColor;
+  cursor: pointer;
+  display: flex;
+}
+
+.link--has-dot {
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+.link .dot {
+  display: flex;
+  transform: scale(0);
+}
+
+.link.router-link-active .dot,
+.link.router-link-exact-active .dot {
+  display: flex;
+  transform: scale(1);
+}
+
+.link__label {
+  display: flex;
+}
+
+.dot {
+  display: flex;
+  position: relative;
+}
+
+.dot--15 {
+  height: 1rem;
+  width: 1rem;
+}
+
+.dot--red {
+  color: #ff391e;
+}
+
+.dot--filled::before,
+.dot::before {
+  background-color: currentColor;
+  border-radius: 50%;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.dot::before {
+  opacity: 0;
+}
+
+.dot--filled::before {
+  opacity: 1;
+}
+
+.arrow-link {
+  align-items: center;
+  color: currentColor;
+  cursor: pointer;
+  display: flex;
+  position: relative;
+}
+
+.arrow-link::after {
+  background-color: currentColor;
+  bottom: -0.4rem;
+  content: "";
+  height: 0.1rem;
+  left: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.arrow-link__svg {
+  height: 1.8rem;
+  width: 2rem;
+}
+
+.arrow-link__svg--main {
+  margin-left: 3.2rem;
+}
+
+.arrow-link__svg--clone {
+  display: none;
+}
+
+.arrow-link__label {
+  display: flex;
+  position: relative;
+}
+
+@media (max-width: 1023px) {
+  .nav {
+    background-color: #dddee2;
+    color: #f8f8f8;
+    inset: 0;
+    pointer-events: none;
+    position: fixed;
+    transform: translate(20%, -110%) rotate(8deg);
+    transition: transform 0.8s cubic-bezier(0.9, 0, 0.1, 1);
+  }
+
+  .nav--open {
+    pointer-events: all;
+    transform: translate(0) rotate(0);
+    transition-timing-function: cubic-bezier(0.14, 1, 0.34, 1);
+  }
+
+  .nav__wrapper {
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    transform: translate(30%, -80%) rotate(14deg);
+    transition: transform 0.8s cubic-bezier(0.9, 0, 0.1, 1);
+    transition-delay: 0s;
+  }
+
+  .nav__wrapper::before {
+    background-color: #ff391e;
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  .nav--open .nav__wrapper {
+    transform: translate(0) rotate(0);
+    transition-delay: 0.1s;
+    transition-timing-function: cubic-bezier(0.14, 1, 0.34, 1);
+  }
+
+  .nav-item.p4 {
+    font-size: 4.6rem;
+    font-weight: 470;
+    letter-spacing: -0.03em;
+    line-height: 0.8;
+  }
+
+  .link .dot {
+    color: currentColor;
+    height: 3.2rem;
+    width: 3.2rem;
+  }
+
+  .link.router-link-active .link__label,
+  .link.router-link-exact-active .link__label {
+    transform: translateX(0);
+  }
+
+  .link--has-dot .link__label {
+    transform: translateX(-4rem);
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    display: flex;
+    grid-column: 5 / span 5;
+    justify-content: flex-end;
+    margin-right: 0.46296vw;
+  }
+
+  .nav__wrapper {
+    justify-content: flex-end;
+  }
+
+  .nav__list {
+    flex-direction: row;
+    padding: unset;
+  }
+
+  .nav__contact,
+  .nav__fig {
+    display: none;
+  }
+
+  .link--has-dot {
+    align-items: baseline;
+    column-gap: 0.28935vw;
+  }
+
+  .dot--15 {
+    height: 0.86806vw;
+    width: 0.86806vw;
+  }
+
+  .nav-item {
+    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .nav-item__slash {
+    color: currentColor;
+    display: flex;
+    padding: 0 0.2em;
+  }
+
+  .nav-item:last-child .nav-item__slash {
+    display: none;
+  }
+
+  .nav-item__link.router-link-active,
+  .nav-item__link.router-link-exact-active {
+    color: #ff391e;
+  }
+
+  .arrow-link::after {
+    bottom: -0.23148vw;
+  }
+
+  .arrow-link__svg {
+    height: 1.04167vw;
+    width: 1.15741vw;
+  }
+
+  .arrow-link__svg--main {
+    margin-left: 1.50463vw;
+  }
+}

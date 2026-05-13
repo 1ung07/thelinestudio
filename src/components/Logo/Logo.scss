@@ -1,0 +1,37 @@
+.header-logo {
+  color: currentColor;
+  column-gap: 0.8rem;
+  display: flex;
+  grid-column: 1 / span 4;
+  position: relative;
+  z-index: 600;
+}
+
+.header-logo__link {
+  color: currentColor;
+  display: flex;
+  height: 2.2rem;
+  width: 12.6rem;
+}
+
+.header-logo__svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.header--nav-open .header-logo__tagline {
+  opacity: 0;
+}
+
+@media (min-width: 1024px) {
+  .header-logo {
+    column-gap: 0.46296vw;
+    grid-column-end: span 2;
+  }
+
+  .header-logo__link {
+    height: 1.27315vw;
+    width: 7.29167vw;
+  }
+}

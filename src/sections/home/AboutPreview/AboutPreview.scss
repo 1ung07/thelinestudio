@@ -1,0 +1,185 @@
+.home-about {
+  overflow: hidden;
+  position: relative;
+}
+
+.home-about__header {
+  background-color: #f8f8f8;
+  padding-bottom: 15.8rem;
+  padding-top: 0.8rem;
+}
+
+.home-about__grid {
+  background-color: #f8f8f8;
+  padding-bottom: 8rem;
+}
+
+.home-about__figs {
+  grid-column: 2 / span 4;
+  position: relative;
+}
+
+.home-about__fig {
+  aspect-ratio: 554 / 692;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.home-about__fig:not(:first-child) {
+  left: 0;
+  position: absolute;
+  top: 0;
+  transform: translate(16%, -10%) rotate(4.89deg);
+  z-index: 0;
+}
+
+.home-about__fig img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.home-about__fig:first-child img {
+  transform: translateX(-30%);
+}
+
+.home-about__fig:last-child img {
+  transform: translateX(-30%);
+}
+
+.home-about__content {
+  grid-column: 1 / span 5;
+  padding-top: 8rem;
+}
+
+.home-about__block-title .section-title {
+  padding-bottom: 1.6rem;
+}
+
+.home-about__copy {
+  padding-bottom: 6.4rem;
+}
+
+.home-about__awards {
+  display: flex;
+  flex-direction: column;
+  row-gap: 3.2rem;
+}
+
+.home-about__awards ul {
+  display: flex;
+  flex: 0 0 50%;
+  flex-direction: column;
+  row-gap: 0.35rem;
+}
+
+.home-about__awards a {
+  position: relative;
+}
+
+.home-about__awards a::after {
+  background-color: currentColor;
+  bottom: 0.2rem;
+  content: "";
+  height: 0.1rem;
+  left: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.home-about__quote-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding-top: 6.4rem;
+  row-gap: 0.3rem;
+}
+
+.home-about__author {
+  padding-left: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .home-about__awards {
+    column-gap: 0.8rem;
+    flex-direction: row;
+    row-gap: unset;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-about {
+    overflow: inherit;
+  }
+
+  .home-about__header {
+    padding-bottom: 18.51852vw;
+    padding-top: 0.46296vw;
+  }
+
+  .home-about__grid {
+    padding-bottom: 9.25926vw;
+  }
+
+  .home-about__figs {
+    grid-column: 1 / span 3;
+  }
+
+  .home-about__fig:first-child img,
+  .home-about__fig:last-child img {
+    transform: none;
+  }
+
+  .home-about__fig:not(:first-child) {
+    transform: translate(45%, -10%) rotate(4.89deg);
+  }
+
+  .home-about__content {
+    grid-column: 6 / span 4;
+    padding-top: unset;
+  }
+
+  .home-about__block-title .section-title {
+    padding-bottom: 0.92593vw;
+  }
+
+  .home-about__copy {
+    max-width: 37.26852vw;
+    padding-bottom: 3.7037vw;
+  }
+
+  .home-about__awards {
+    column-gap: 0.46296vw;
+  }
+
+  .home-about__awards ul {
+    row-gap: 0.11574vw;
+  }
+
+  .home-about__awards a::after {
+    bottom: 0;
+  }
+
+  .home-about__quote-wrapper {
+    padding-top: 3.7037vw;
+    row-gap: 0.34722vw;
+  }
+
+  .home-about__author {
+    padding-left: 0.86806vw;
+  }
+}
+
+@media (hover: hover) {
+  .home-about__awards a::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .home-about__awards a:hover::after {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}

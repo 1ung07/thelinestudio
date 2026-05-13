@@ -1,0 +1,98 @@
+.cursor {
+  display: none;
+  height: 1rem;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transition: opacity 0.18s ease;
+  width: 1rem;
+  z-index: 400;
+}
+
+.route-podcast .cursor,
+.route-work .cursor {
+  z-index: 2;
+}
+
+.cursor::before {
+  background-color: #ff391e;
+  border-radius: 50%;
+  content: "";
+  height: 1rem;
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 1rem;
+}
+
+.cursor--visible {
+  opacity: 1;
+}
+
+.cursor--image::before {
+  opacity: 0;
+}
+
+.cursor-label {
+  color: #f8f8f8;
+  left: calc(100% + 2rem);
+  opacity: 0;
+  position: absolute;
+  top: 25%;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.cursor-label--visible {
+  opacity: 1;
+}
+
+.work-list__thumbnails {
+  aspect-ratio: 466 / 280;
+  display: flex;
+  left: 50%;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition:
+    opacity 0.2s ease,
+    transform 0.55s cubic-bezier(0.14, 1, 0.34, 1);
+  width: 26.96759vw;
+  z-index: 10;
+}
+
+.cursor--visible .work-list__thumbnails {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.work-list__thumbnails-fig {
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.work-list__thumbnails-fig img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .cursor {
+    display: block;
+  }
+}
+
+@media (max-width: 1023px) {
+  .work-list__thumbnails {
+    display: none;
+  }
+}
